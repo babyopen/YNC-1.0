@@ -1,22 +1,33 @@
-# This workflow will build a Swift project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-swift
-
-name: Swift
+name: iOS
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
+    paths:
+      - "ios/**"
+      - ".github/workflows/swift.yml"
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
+    paths:
+      - "ios/**"
+      - ".github/workflows/swift.yml"
 
 jobs:
   build:
-
+    name: Swift Package tests + iOS App build
     runs-on: macos-latest
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Build
-      run: swift build -v
-    - name: Run tests
-      run: swift test -v
+      - uses: actions/checkout@v4
+
+      - name: Run Swift Package tests
+        working-directory: ios/YaoManager
+        run: swift test -v
+
+      - name: Build iOS App (Simulator, unsigned)
+        run: |
+          xcodebuild build \
+            -project ios/YaoManager.xcodeproj \
+            -scheme YaoManager \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
