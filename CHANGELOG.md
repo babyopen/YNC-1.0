@@ -1,5 +1,12 @@
 # 更新日志（Changelog）
 
+## Unreleased
+
+### 修复
+- iOS 补齐可运行的 App 入口：新增 `ios/YaoManager.xcodeproj` 与 `ios/YaoManagerApp/YaoManagerApp.swift`（`@main`），引用本地 Swift Package；把需 iOS 16+ 的 `LabeledContent` 换成 iOS 15 兼容的字段行。
+- Android 补齐 Gradle Wrapper（`gradlew` / `gradlew.bat` / `gradle/wrapper/`），克隆后可直接 `./gradlew testDebugUnitTest assembleDebug`。
+- CI 修正：Swift 工作流改为在 `ios/YaoManager` 跑 `swift test` 并用 `xcodebuild` 构建 iOS App；删除与本工程无关的 Jekyll 工作流，新增 Android 工作流（JDK 17 + SDK 36，跑单元测试并产出 Debug APK）。
+
 ## v2.0.0-scaffold (2026-12-23)
 
 ### 新增

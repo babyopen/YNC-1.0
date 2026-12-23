@@ -241,9 +241,9 @@ struct ExpiryLabelView: View {
             Form {
                 Section("飞鹅云打印机") {
                     if let printer = vm.printers.first {
-                        LabeledContent("设备", value: printer.name)
-                        LabeledContent("编号", value: printer.maskedSn)
-                        LabeledContent("状态", value: printer.isOnline ? "在线" : "离线")
+                        InfoRow("设备", value: printer.name)
+                        InfoRow("编号", value: printer.maskedSn)
+                        InfoRow("状态", value: printer.isOnline ? "在线" : "离线")
                     } else {
                         Text("尚未绑定打印机（通过服务端安全代理绑定）")
                             .foregroundColor(.secondary)
@@ -279,9 +279,9 @@ struct ProfileSettingsView: View {
             Form {
                 if let user = vm.currentUser {
                     Section("当前账号") {
-                        LabeledContent("门店", value: user.storeName)
-                        LabeledContent("名称", value: user.displayName)
-                        LabeledContent("登录方式", value: user.loginMethod.displayName)
+                        InfoRow("门店", value: user.storeName)
+                        InfoRow("名称", value: user.displayName)
+                        InfoRow("登录方式", value: user.loginMethod.displayName)
                         Button("退出登录", role: .destructive) { vm.logout() }
                     }
                     Section("隐私与数据") {
@@ -343,5 +343,26 @@ struct PrivacyConsentSheet: View {
             .frame(maxWidth: .infinity)
         }
         .padding(24)
+    }
+}
+
+/// iOS 15 / macOS 12 兼容的字段行（LabeledContent 需 iOS 16+，故不用）
+struct InfoRow: View {
+    let title: String
+    let value: String
+
+    init(_ title: String, value: String) {
+        self.title = title
+        self.value = value
+    }
+
+    var body: some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Text(value)
+                .foregroundColor(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

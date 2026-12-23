@@ -13,10 +13,13 @@
 │   ├── api-contract.md        # 统一接口契约与飞鹅云打印代理规范
 │   ├── privacy-and-store.md   # 隐私合规、演示账号与商店素材清单
 │   └── mock-data.json         # 奶茶店场景标准 Mock 数据
-├── ios/YaoManager/            # iOS SwiftUI + Swift Package Manager (iOS 15+)
-│   ├── Package.swift
-│   ├── Sources/YaoManagerApp/
-│   └── Tests/YaoManagerAppTests/
+├── ios/
+│   ├── YaoManager.xcodeproj/  # iOS App 工程（入口在 YaoManagerApp/，引用本地 Package）
+│   ├── YaoManagerApp/         # @main 入口与 Assets
+│   └── YaoManager/            # Swift Package：业务界面与数据层 (iOS 15+)
+│       ├── Package.swift
+│       ├── Sources/YaoManagerApp/
+│       └── Tests/YaoManagerAppTests/
 └── android/                   # Android Kotlin + Jetpack Compose (SDK 21–36)
     ├── settings.gradle.kts
     ├── build.gradle.kts
@@ -27,8 +30,8 @@
 ## 快速启动
 
 ### iOS（Xcode / Swift Package Manager）
-1. 在 macOS 上使用 Xcode 15+ 打开 `ios/YaoManager/Package.swift`（或新建 iOS App Target 并将 `Sources/YaoManagerApp` 加入 Target）。
-2. 目标部署版本：`iOS 15.0+`。
+1. 在 macOS 上使用 Xcode 15+ 打开 `ios/YaoManager.xcodeproj`，选择 `YaoManager` Scheme 后直接运行（App 入口在 `ios/YaoManagerApp/YaoManagerApp.swift`，业务代码在本地 Swift Package `ios/YaoManager`）。
+2. 目标部署版本：`iOS 15.0+`，Bundle ID 为 `com.yaomanager.app`；真机运行前在 Signing & Capabilities 里选自己的 Team。
 3. 当前默认启用 `MockAPIClient`，无需后端即可体验公开配方浏览、登录态切换、库存临期预警、效期贴预览与模拟飞鹅打印。
 4. 运行单元测试：`cd ios/YaoManager && swift test`（或 Xcode 中 `Cmd + U`）。
 
@@ -36,7 +39,7 @@
 1. 使用 Android Studio 打开 `android/` 目录，确保已安装 Android SDK 36 与 JDK 17。
 2. 依赖统一由 `gradle/libs.versions.toml`（Gradle Version Catalog）管理，`minSdk = 21`、`targetSdk = 36`。
 3. 正式构建已在 `app/build.gradle.kts` 中开启 `isMinifyEnabled = true` 与 `isShrinkResources = true`，混淆规则见 `app/proguard-rules.pro`。
-4. 同步 Gradle 后直接运行 `app` 模块即可体验完整 Mock 流程；运行单元测试：`./gradlew testDebugUnitTest`。
+4. 仓库已带 Gradle Wrapper，命令行可直接构建：`cd android && ./gradlew testDebugUnitTest assembleDebug`（Debug APK 在 `app/build/outputs/apk/debug/`）；也可以用 Android Studio 打开 `android/` 同步后运行 `app` 模块。
 
 ## 演示账号（Mock 模式）
 
