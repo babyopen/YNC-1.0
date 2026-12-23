@@ -3,7 +3,6 @@ import PackageDescription
 
 let package = Package(
     name: "YaoManager",
-    defaultLocalization: "zh-Hans",
     platforms: [
         .iOS(.v15),
         .macOS(.v12)

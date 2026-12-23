@@ -150,7 +150,7 @@ struct RecipeListView: View {
             .navigationTitle("配方知识库")
             .task { if case .idle = vm.recipesState { await vm.loadRecipes() } }
         }
-        .navigationViewStyle(.stack)
+        .stackNavigationStyleIfAvailable()
     }
 }
 
@@ -219,7 +219,7 @@ struct InventoryListView: View {
             .navigationTitle("仓库与效期")
             .task { if case .idle = vm.inventoryState { await vm.loadInventory() } }
         }
-        .navigationViewStyle(.stack)
+        .stackNavigationStyleIfAvailable()
     }
 
     private func statusColor(_ status: ExpiryStatus) -> Color {
@@ -264,7 +264,7 @@ struct ExpiryLabelView: View {
             }
             .navigationTitle("效期贴打印")
         }
-        .navigationViewStyle(.stack)
+        .stackNavigationStyleIfAvailable()
     }
 }
 
@@ -319,7 +319,7 @@ struct ProfileSettingsView: View {
             }
             .navigationTitle("我的与隐私")
         }
-        .navigationViewStyle(.stack)
+        .stackNavigationStyleIfAvailable()
     }
 }
 
@@ -364,5 +364,17 @@ struct InfoRow: View {
                 .foregroundColor(.secondary)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// StackNavigationViewStyle 仅 iOS 可用；macOS 上 swift build/test 时保持默认样式
+extension View {
+    @ViewBuilder
+    func stackNavigationStyleIfAvailable() -> some View {
+        #if os(iOS)
+        self.navigationViewStyle(.stack)
+        #else
+        self
+        #endif
     }
 }

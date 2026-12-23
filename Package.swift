@@ -6,7 +6,6 @@ import PackageDescription
 // iOS App 本体请打开 ios/YaoManager.xcodeproj。
 let package = Package(
     name: "YaoManagerWorkspace",
-    defaultLocalization: "zh-Hans",
     platforms: [
         .iOS(.v15),
         .macOS(.v12)
